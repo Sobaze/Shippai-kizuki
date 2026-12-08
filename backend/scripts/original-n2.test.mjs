@@ -6,12 +6,13 @@ const directory = new URL('../internal/quiz/data/', import.meta.url)
 const data = JSON.parse(await readFile(new URL('original-n2.json', directory), 'utf8'))
 const audit = JSON.parse(await readFile(new URL('n2.audit.json', directory), 'utf8'))
 
-test('original kanji pilot uses N2-classified targets with three readings and three spellings per set', () => {
+test('original kanji sets use unique N2-classified targets with three readings and three spellings per set', () => {
   const pairs = new Set(audit.sourceVocabulary.filter(word => word.level === 'N2').map(word => `${word.written}/${word.reading}`))
   const dictionary = new Map(audit.readingEvidence.map(word => [word.written, word]))
-  const keys = [[3, 2, 4, 1, 2, 4], [3, 1, 4, 3, 2, 3]]
+  const keys = [[3, 2, 4, 1, 2, 4], [3, 1, 4, 3, 2, 3], [2, 3, 1, 4, 3, 2], [3, 1, 4, 2, 1, 4], [3, 2, 4, 1, 2, 3], [3, 1, 4, 2, 3, 4], [4, 1, 2, 3, 1, 4], [2, 3, 1, 4, 2, 3]]
   const pools = data.pools.filter(pool => pool.category === 'kanji')
-  assert.equal(pools.length, 2)
+  assert.equal(pools.length, 8)
+  assert.equal(new Set(pools.flatMap(pool => pool.questions.map(q => q.example.written))).size, 48, 'new sets should introduce fresh target words rather than reuse the pilot targets')
   pools.forEach((pool, index) => {
     assert.equal(pool.questions.length, 6)
     assert.equal(pool.questions.filter(q => q.task === 'reading').length, 3)
@@ -30,10 +31,11 @@ test('original kanji pilot uses N2-classified targets with three readings and th
   })
 })
 
-test('three original comprehension passages have grounded evidence, stable passages, and four unique choices', () => {
+test('six original comprehension passages have grounded evidence, stable passages, and four unique choices', () => {
   const pools = data.pools.filter(pool => pool.category === 'comprehension')
-  assert.equal(pools.length, 3)
-  const keys = [[2, 3], [1, 4], [2, 4]]
+  assert.equal(pools.length, 6)
+  assert.equal(new Set(pools.map(pool => pool.questions[0].passage.title)).size, 6)
+  const keys = [[2, 3], [1, 4], [2, 4], [4, 2], [1, 3], [3, 1]]
   pools.forEach((pool, index) => {
     assert.equal(pool.questions.length, 2)
     assert.deepEqual(pool.questions.map(q => q.choices.indexOf(q.answer) + 1), keys[index])
@@ -49,5 +51,7 @@ test('three original comprehension passages have grounded evidence, stable passa
       assert.equal(q.context, undefined)
     }
   })
-  assert.equal(data.pools.flatMap(pool => pool.questions).length, 18)
+  const questions = data.pools.flatMap(pool => pool.questions)
+  assert.equal(questions.length, 60)
+  assert.equal(new Set(questions.map(q => q.id)).size, 60)
 })

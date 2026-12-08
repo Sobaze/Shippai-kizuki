@@ -10,6 +10,7 @@ import (
 
 	"github.com/Sobaze/Shippai-kizuki/backend/internal/anki"
 	"github.com/Sobaze/Shippai-kizuki/backend/internal/dictionary"
+	"github.com/Sobaze/Shippai-kizuki/backend/internal/mockexam"
 	"github.com/Sobaze/Shippai-kizuki/backend/internal/quiz"
 	"github.com/Sobaze/Shippai-kizuki/backend/internal/reviews"
 	"github.com/Sobaze/Shippai-kizuki/backend/internal/storage"
@@ -47,6 +48,9 @@ func newMux(db *sql.DB) (*http.ServeMux, error) {
 	dictionary.RegisterRoutes(mux, db, &http.Client{Timeout: 8 * time.Second}, "https://kanjiapi.dev/v1/kanji/")
 	anki.RegisterRoutes(mux, db, &http.Client{Timeout: 5 * time.Second}, "http://127.0.0.1:8765/")
 	if err := quiz.RegisterRoutes(mux, db); err != nil {
+		return nil, err
+	}
+	if err := mockexam.RegisterRoutes(mux, db); err != nil {
 		return nil, err
 	}
 	return mux, nil

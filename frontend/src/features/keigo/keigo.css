@@ -1,0 +1,13 @@
+.keigo-practice { margin-top: 1.5rem; }
+.keigo-lessons details { border-top: 1px solid var(--border); padding-block: 0.9rem; }
+.keigo-lessons summary { cursor: pointer; font-weight: 600; }
+.keigo-lessons summary span, .keigo-example { color: var(--accent); }
+.keigo-example { font-size: 1.2rem; }
+.keigo-lessons table { width: 100%; text-align: left; border-collapse: collapse; }
+.keigo-lessons th, .keigo-lessons td { border-bottom: 1px solid var(--border); padding: 0.6rem; }
+.keigo-question .quiz-choices { grid-template-columns: 1fr; }
+.keigo-question .quiz-choice, .keigo-feedback strong[lang='ja'] { font-size: clamp(1.15rem, 2.2vw, 1.45rem); }
+.keigo-feedback { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.keigo-feedback li { padding: clamp(1rem, 3vw, 1.5rem); border-radius: var(--radius-panel); overflow-wrap: anywhere; }
+.keigo-feedback h3 { margin-top: 0; }
+.keigo-feedback li > :last-child { margin-bottom: 0; }

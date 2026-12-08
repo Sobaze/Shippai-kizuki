@@ -77,22 +77,22 @@ export type QuizCandidate = {
   lastPracticedAt: string
 }
 
-export type QuizResultItem = {
-  question: QuizQuestion
+export type QuizResultItem<Question = QuizQuestion> = {
+  question: Question
   selectedAnswer: string | null
   correct: boolean
 }
 
-export type QuizResult = {
+export type QuizResult<Question = QuizQuestion> = {
   correctCount: number
   total: number
-  items: QuizResultItem[]
+  items: QuizResultItem<Question>[]
 }
 
-export type QuizState =
+export type QuizState<Question = QuizQuestion> =
   | { status: 'ready' }
-  | { status: 'playing'; questions: QuizQuestion[]; answers: QuizAnswer[] }
-  | { status: 'results'; result: QuizResult }
+  | { status: 'playing'; questions: Question[]; answers: QuizAnswer[] }
+  | { status: 'results'; result: QuizResult<Question> }
 
 export type QuizRun = {
   id: string

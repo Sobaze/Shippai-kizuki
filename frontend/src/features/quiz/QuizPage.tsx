@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { createCandidateQuiz, createCoverageQuiz, createExerciseQuiz, createMissedQuiz, exerciseTitle, QUIZ_LENGTH, recordQuizAnswer } from './quiz'
 import { QuizQuestion } from './QuizQuestion'
 import { QuizResults } from './QuizResults'
@@ -130,6 +131,7 @@ export function QuizPage() {
         <p className="eyebrow">Learn from what you miss</p>
         <h1>Japanese practice quiz</h1>
         <p>Connect written forms, readings, and meaning—one short attempt at a time.</p>
+        <p>Ready for a longer rehearsal? <Link to="/mock-exam">Take the full written N2 mock exam</Link> · timed or untimed.</p>
       </header>
 
       {state.status === 'ready' && (
@@ -243,7 +245,7 @@ export function QuizPage() {
       <p className="quiz-session-note">Completed attempts are saved through the Go backend; the results screen shows their save status. Cancelling discards the unfinished run. Quiz scores stay separate from Anki-based difficulty scores.</p>
       <details className="quiz-sources">
         <summary>Question sources and level estimate</summary>
-        <p>The original N2 pilot contains two mixed kanji sets and three fictional reading-comprehension sets written for Shippai Kizuki. Questions and choices are in Japanese; explanations and supporting quotations are shown in the results. Difficulty targets N2 practice and can be refined after use.</p>
+        <p>The original N2 bank contains eight mixed kanji sets and six fictional reading-comprehension sets written for Shippai Kizuki. Questions and choices are in Japanese; explanations and supporting quotations are shown in the results. Difficulty targets N2 practice and can be refined after use.</p>
         <p>JLPT Kanji exercise uses the sentences, choices, and answer keys supplied by you from <a href="https://japanesetest4you.com/" target="_blank" rel="noreferrer">JapaneseTest4You</a>, Exercises 1–11, published March 14, 2015, with added target readings/meanings for feedback. N2 describes each exercise, not an independent vocabulary classification for every target.</p>
         <p>
           This practice bank combines authored, user-supplied, and dictionary-derived questions; it is not an official or complete JLPT list.

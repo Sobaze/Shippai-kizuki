@@ -16,6 +16,7 @@ its handlers, SQL queries, and model types stay private to its package.
 | Package | Responsibility | Good starting files |
 | --- | --- | --- |
 | `internal/quiz` | Questions, attempts, saved results, coverage, mistake queues | `routes.go`, `handler.go`, `validation.go` |
+| `internal/mockexam` | Full written N2 paper, grading, timing validation, independent saved snapshots | `exam.go`, `routes.go`, `n2-1.json` |
 | `internal/anki` | Read-only AnkiConnect requests and transactional vocabulary import | `routes.go`, `client.go`, `import.go`, `text.go` |
 | `internal/dictionary` | Kanji lookups with SQLite caching | `routes.go`, `handler.go`, `store.go` |
 | `internal/reviews` | Manual/imported review history and review-derived vocabulary/kanji statistics | `routes.go`, `handler.go`, `store.go`, `vocabulary.go`, `kanji.go` |
@@ -55,6 +56,10 @@ The quiz package embeds `questions.json`, `n2.generated.json`, `exercises.json`,
 from its own `data/` directory with `//go:embed`. The audit file is for offline
 verification. Embedded catalogs are available without runtime file-path lookups
 or external network requests.
+
+The mock-exam feature separately embeds `internal/mockexam/n2-1.json` through
+`n2-3.json`; its selectable 75-question papers use an additive `mock_exam_attempts` table rather than the
+short-quiz table and its 12-question limit. See [mock exam notes](n2-mock-exam.md).
 
 `backend/scripts/` contains development-only N2 data and supplied-exercise build/check tools.
 Their paths and the frontend's test fixtures point to the quiz package's data

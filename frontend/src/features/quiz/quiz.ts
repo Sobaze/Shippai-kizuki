@@ -6,7 +6,7 @@ export function exerciseTitle(id?: string): string {
   return id ? id.replace(/^exercise-/, 'Exercise ').replace(/^original-kanji-/, 'Original Kanji ').replace(/^original-reading-/, 'Original Reading ') : 'Mixed exercises'
 }
 
-function shuffled<T>(values: readonly T[], random: () => number): T[] {
+export function shuffled<T>(values: readonly T[], random: () => number = Math.random): T[] {
   const result = [...values]
   for (let index = result.length - 1; index > 0; index--) {
     const other = Math.floor(random() * (index + 1))
@@ -84,7 +84,7 @@ export function candidatesForLevel(candidates: QuizCandidate[], level: QuizLevel
     && (!exerciseId || question.exerciseId === exerciseId || currentIds.has(question.id)))
 }
 
-export function gradeQuiz(questions: QuizQuestion[], answers: QuizAnswer[]): QuizResult {
+export function gradeQuiz<Question extends Pick<QuizQuestion, 'id' | 'answer'>>(questions: Question[], answers: QuizAnswer[]): QuizResult<Question> {
   const items = questions.map((question) => {
     const selectedAnswer = answers.find((answer) => answer.questionId === question.id)?.selectedAnswer ?? null
     return { question, selectedAnswer, correct: selectedAnswer === question.answer }
@@ -92,7 +92,7 @@ export function gradeQuiz(questions: QuizQuestion[], answers: QuizAnswer[]): Qui
   return { items, total: items.length, correctCount: items.filter((item) => item.correct).length }
 }
 
-export function recordQuizAnswer(state: QuizState, answer: QuizAnswer): QuizState {
+export function recordQuizAnswer<Question extends Pick<QuizQuestion, 'id' | 'answer' | 'choices'>>(state: QuizState<Question>, answer: QuizAnswer): QuizState<Question> {
   if (state.status !== 'playing') return state
   const question = state.questions[state.answers.length]
   // Guard against an old form being submitted twice or an invalid answer value.

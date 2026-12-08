@@ -107,12 +107,16 @@
   transform: translateY(0);
 }
 
+@media (min-width: 40.01rem) and (max-width: 48rem) {
+  .app-navigation-links a { min-width: 5rem; padding-inline: 0.6rem; }
+}
+
 @media (max-width: 40rem) {
   .app-navigation-inner { flex-direction: column; align-items: stretch; justify-content: center; gap: 0.5rem; }
   .app-brand { gap: 0.5rem; font-size: 0.85rem; }
   .app-brand-mark { width: 1.6rem; height: 2.1rem; border-block-width: 3px; font-size: 1.15rem; }
   .app-brand small { font-size: 0.6rem; }
   .app-navigation-links { height: auto; }
-  .app-navigation-links a { flex: 1; min-width: 0; padding: 0.3rem 0.65rem; font-size: 0.7rem; text-align: center; }
+  .app-navigation-links a { flex: 1; min-width: 0; padding: 0.3rem 0.25rem; font-size: 0.7rem; text-align: center; }
   .app-navigation-links a > span { font-size: 0.95rem; letter-spacing: 0.06em; white-space: nowrap; }
 }

@@ -5,7 +5,7 @@ import { candidatesForLevel, createCandidateQuiz, createCoverageQuiz, createExer
 import type { QuizState } from '../src/features/quiz/types.ts'
 
 test('original short sets and comprehension use their actual lengths and preserve passage feedback in retries', () => {
-  for (const [id, count] of [['original-kanji-1', 6], ['original-kanji-2', 6], ['original-reading-1', 2], ['original-reading-2', 2], ['original-reading-3', 2]] as const) {
+  for (const [id, count] of [['original-kanji-1', 6], ['original-kanji-2', 6], ['original-kanji-3', 6], ['original-kanji-4', 6], ['original-kanji-5', 6], ['original-kanji-6', 6], ['original-kanji-7', 6], ['original-kanji-8', 6], ['original-reading-1', 2], ['original-reading-2', 2], ['original-reading-3', 2], ['original-reading-4', 2], ['original-reading-5', 2], ['original-reading-6', 2]] as const) {
     const questions = createExerciseQuiz(fixturePool('sentence', 'N2', id), () => 0)
     assert.equal(questions.length, count)
     const before = JSON.stringify(questions)

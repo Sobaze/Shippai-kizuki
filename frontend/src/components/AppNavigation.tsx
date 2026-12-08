@@ -14,6 +14,8 @@ export function AppNavigation() {
           <NavLink to="/" end><span lang="ja" aria-hidden="true">入口</span>Home</NavLink>
           <NavLink to="/insights"><span lang="ja" aria-hidden="true">振り返り</span>Insights</NavLink>
           <NavLink to="/quiz"><span lang="ja" aria-hidden="true">練習</span>Quiz</NavLink>
+          <NavLink to="/keigo"><span lang="ja" aria-hidden="true">敬語</span>Keigo</NavLink>
+          <NavLink to="/mock-exam"><span lang="ja" aria-hidden="true">模試</span>N2 mock</NavLink>
         </nav>
       </div>
     </header>

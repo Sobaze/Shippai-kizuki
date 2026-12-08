@@ -15,7 +15,7 @@ func TestOriginalN2CatalogAndCategoryLists(t *testing.T) {
 	for _, tc := range []struct {
 		category         string
 		count, originals int
-	}{{"kanji", 13, 2}, {"comprehension", 3, 3}} {
+	}{{"kanji", 19, 8}, {"comprehension", 6, 6}} {
 		response := httptest.NewRecorder()
 		catalog.listExercises(response, httptest.NewRequest("GET", "/quiz/exercises?level=N2&category="+tc.category, nil))
 		var result struct {

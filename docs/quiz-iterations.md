@@ -243,6 +243,31 @@ paste. See [jlpt-kanji-exercises.md](jlpt-kanji-exercises.md) for the input form
 See [original-n2-pilot.md](original-n2-pilot.md). Evaluate the small pilot's
 difficulty and reading experience before expanding it.
 
+### Original N2 variations — second batch complete
+
+- Add Original Kanji 3–5 (six questions each) and Original Reading 4–6 (two each):
+  24 new questions. The original bank now has 42 questions across eleven sets.
+- Eighteen fresh N2-classified targets cover travel/public services, products,
+  and research/application. Content checks enforce unique targets across all
+  five original kanji sets and exclude valid alternative readings as distractors.
+- Fresh passages cover experience-based learning, comparing two writers' views,
+  and combined fee/return/cancellation conditions in a fictional rental notice.
+- Existing original sets retain their content and stable IDs. Browser checks
+  cover all new questions, feedback, saving/review, independent queues/clearing,
+  cancellation, and mobile/desktop layouts.
+
+### Original N2 variations and additional mock papers — complete
+
+- Original Kanji 6–8 add 18 questions with 18 unused, source-checked N2 targets.
+  Original short practice now totals 60 questions in eight kanji/six reading sets.
+- Full written mock Papers 2 and 3 add 150 questions and 24 fresh passages.
+  All three papers use the same 75-question format, optional 105-minute limit,
+  per-question timing, and saved snapshot review.
+- A server-provided paper selector replaces the single-paper setup. History
+  identifies each paper; reload recovery loads the draft's correct paper.
+- Tests check paper-specific grading, unique IDs/passages, composition keys,
+  timing/recovery, and immutable history. See [mock notes](n2-mock-exam.md).
+
 ### Later Anki sentence generation
 
 - Inspect `JP Sentences` fields and annotations before selecting a parser.

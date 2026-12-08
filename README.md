@@ -202,12 +202,33 @@ furigana, and answer feedback is withheld until the results.
 without producing a score, while keeping the selected practice type and level. A new
 attempt starts with zero answers.
 
-#### JLPT practice — original N2 pilot and supplied exercises
+#### Keigo lessons and scenario practice
+
+Open **Keigo** for lessons on polite, respectful, and humble forms, choosing
+forms for your own group and outsiders, and making requests. Four untimed
+quizzes offer ten scenarios each, with four Japanese responses per scenario.
+Review the explanations after finishing and retry missed scenarios in the
+same session.
+
+#### Full written N2 mock exam
+
+Open **N2 mock** and choose **Paper 1, 2, or 3**, each with 75 original vocabulary,
+grammar, and reading questions (225 total). Choose the shared **105-minute countdown** or untimed practice; both
+record total and per-question time, including revisits. Skip/flag questions,
+change answers, recover after a refresh, and review saved scores, explanations,
+and pacing by question/group. Timed papers auto-submit at zero. Per-question
+targets are study guidelines; scores are raw accuracy, not official scaled
+JLPT scores. See [mock exam notes](docs/n2-mock-exam.md).
+
+#### JLPT practice — original N2 sets and supplied exercises
 
 Choose **JLPT practice**, then **Kanji exercises** or **Reading comprehension**.
-The original N2 pilot has two six-question mixed reading/spelling sets and three
-two-question comprehension sets: opinion/reasoning, contrasting viewpoints,
-and a practical course notice. Questions/options are in Japanese, with
+The original N2 bank has eight six-question mixed reading/spelling sets and six
+two-question comprehension sets: opinion/reasoning, comparing two writers,
+and practical course/rental notices. **Original Kanji 3–5 and Original Reading
+4–6** expand the initial pilot; **Original Kanji 6–8** add applications/interviews,
+health/materials, and data/production. Questions/options
+are in Japanese, with
 explanations and supporting passage quotations shown after completion. Original
 sets are grouped first; see [docs/original-n2-pilot.md](docs/original-n2-pilot.md).
 

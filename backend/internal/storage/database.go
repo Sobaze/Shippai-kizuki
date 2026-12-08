@@ -71,6 +71,14 @@ func Open(path string) (*sql.DB, error) {
 		);
 		CREATE INDEX IF NOT EXISTS quiz_attempts_mode_time
 			ON quiz_attempts(mode, completed_at_ms DESC, id DESC);
+		CREATE TABLE IF NOT EXISTS mock_exam_attempts (
+			id TEXT PRIMARY KEY NOT NULL,
+			completed_at_ms INTEGER NOT NULL,
+			submission_json TEXT NOT NULL,
+			result_json TEXT NOT NULL
+		);
+		CREATE INDEX IF NOT EXISTS mock_exam_attempts_time
+			ON mock_exam_attempts(completed_at_ms DESC, id DESC);
 	`); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("initialize database: %w", err)

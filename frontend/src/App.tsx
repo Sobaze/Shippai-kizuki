@@ -6,6 +6,8 @@ import { InsightsLayout } from './features/insights/InsightsLayout'
 import { KanjiPage } from './features/kanji/KanjiPage'
 import { VocabularyPage } from './features/vocabulary/VocabularyPage'
 import { QuizPage } from './features/quiz/QuizPage'
+import { MockExamPage } from './features/mock-exam/MockExamPage'
+import { KeigoPage } from './features/keigo/KeigoPage'
 import './App.css'
 
 function App() {
@@ -25,6 +27,8 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/quiz" element={<QuizPage />} />
+          <Route path="/mock-exam" element={<MockExamPage />} />
+          <Route path="/keigo" element={<KeigoPage />} />
           <Route path="/insights" element={<InsightsLayout />}>
             <Route index element={<Navigate to="kanji" replace />} />
             <Route path="kanji" element={<KanjiPage />} />
